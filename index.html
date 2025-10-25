@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glitch Chaos Archive</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+        min-height: 100vh;
+        overflow: hidden;
+        font-family: 'Courier New', monospace;
+        color: #ff00cc;
+        position: relative;
+    }
+
+    .item {
+        position: absolute;
+        pointer-events: none;
+        transition: all 0.5s ease;
+    }
+
+    .glitch-text {
+        color: #00ffff;
+        text-shadow: 
+            0 0 5px #ff00cc, 
+            0 0 10px #00ffcc, 
+            0 0 15px #ff00ff;
+        font-weight: bold;
+        mix-blend-mode: difference;
+    }
+</style>
+</head>
+<body>
+
+<script>
+    // Image URLs
+    const images = [
+        "https://galdrux.com/?00(a.head.165662855666",
+        "https://galdrux.com/?xexyaplex.head.165828000230",
+        "https://galdrux.com/?Grammaticale+Interpretatie.head.16183397619",
+        "https://galdrux.com/?Holy+holy+holy.head.163031209986",
+        "https://galdrux.com/?Imanifestic+stirlessness.head.165354433023",
+        "https://isthepopeadustgod.hotglue.me/?Denchevalsellesinese.head.159745262448",
+        "https://galdrux.com/?normandragora.head.164003289235",
+        "https://galdrux.com/?galdruxgarden.head.166667429743"
+    ];
+
+    // Random text strings
+    const texts = [
+        "dr¡Nkwater", "touch grass", "data resonates", "#komplenx",
+        "Lorem ipsum dolor sit amet", "consectetur adipiscing elit",
+        "sed do eiusmod tempor incididunt", "ut labore et dolore magna aliqua"
+    ];
+
+    // Utility functions
+    function getRandom(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+    function getRandomColor(){return '#'+Math.floor(Math.random()*16777215).toString(16);}
+    function getRandomPosition(){return [getRandom(0,window.innerWidth-200),getRandom(0,window.innerHeight-50)];}
+
+    // Create random images
+    function placePictures(num=40){
+        for(let i=0;i<num;i++){
+            let img = document.createElement('img');
+            img.src = images[Math.floor(Math.random()*images.length)];
+            img.classList.add('item');
+            let [x,y] = getRandomPosition();
+            img.style.left = x+'px';
+            img.style.top = y+'px';
+            img.style.width = getRandom(100,250)+'px';
+            img.style.height = 'auto';
+            document.body.appendChild(img);
+            animateItem(img);
+        }
+    }
+
+    // Create random texts
+    function placeTexts(num=30){
+        for(let i=0;i<num;i++){
+            let div = document.createElement('div');
+            div.textContent = texts[Math.floor(Math.random()*texts.length)];
+            div.classList.add('item','glitch-text');
+            let [x,y] = getRandomPosition();
+            div.style.left = x+'px';
+            div.style.top = y+'px';
+            div.style.fontSize = getRandom(14,28)+'px';
+            div.style.color = getRandomColor();
+            document.body.appendChild(div);
+            animateItem(div);
+        }
+    }
+
+    // Animate movement
+    function animateItem(item){
+        setInterval(()=>{
+            let [x,y] = getRandomPosition();
+            item.style.left = x+'px';
+            item.style.top = y+'px';
+            // occasional size glitch
+            if(Math.random() < 0.2) item.style.fontSize = getRandom(14,28)+'px';
+        }, getRandom(700,1500));
+    }
+
+    // Click anywhere to redirect
+    document.body.addEventListener('click',()=>{
+        window.location.href="https://galdrux.com/randomlytest-6";
+    });
+
+    // On load
+    window.onload = ()=>{
+        placePictures(40);
+        placeTexts(30);
+    };
+</script>
+
+</body>
+</html>
